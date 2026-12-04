@@ -2,19 +2,18 @@
 
 *English below.*
 
-Bu şablonla yaptığın oyun, Oyun Takımı sitesinde yayınlanır. Telefonda da bilgisayarda da çalışmalı.
+Bu şablonla yaptığın oyun, Oyunido sitesinde yayınlanır. Telefonda da bilgisayarda da çalışmalı.
 
-[Three.js](https://threejs.org), tarayıcıda 3D çizmek için kullanılan kütüphanedir. Tarayıcıdaki OpenGL'in adı **WebGL**'dir ve Three.js onun üzerinde çalışır. Three.js 0.186.1 `game/lib/` klasöründe repoya eklenmiştir; internetten indirmen gerekmez.
+[Three.js](https://threejs.org), tarayıcıda 3D çizmek için kullanılan kütüphanedir. Tarayıcıdaki OpenGL'in adı **WebGL**'dir ve Three.js onun üzerinde çalışır. Three.js 0.186.1 `game/lib/` klasöründe şablona eklenmiştir; internetten indirmen gerekmez.
 
 - Belgeler: https://threejs.org/docs
 - Örnekler: https://threejs.org/examples
 - Telefonda akıcı olması için: az ışık, az sayıda nesne, küçük dokular (en fazla 1024×1024).
 
 ## Başlarken
-1. Bu sayfada **Use this template → Create a new repository** de. Repoyu kendi hesabında **Private** olarak oluştur.
-   **Repo adı kuralı (zorunlu):** `adın_soyadın-oyunun_adı`. Örnek: Berfin Toprak'ın Gece Lambası oyunu `berfin_toprak-gece_lambasi`. Hepsi küçük harf; Türkçe harfleri sadeleştir (ç→c, ğ→g, ı→i, ö→o, ş→s, ü→u); kelimeler arasına `_`, adınla oyunun adı arasına tek bir `-` koy. Böylece hangi oyunu kimin yaptığı görülür. Repo adı sitede görünmez; oyunun adresi `game.json`'daki `slug`'dır (örn. `gece-lambasi`).
-2. Repo ayarlarından (**Settings → Collaborators**) asistanını collaborator olarak ekle.
-3. `game.json` dosyasını doldur: `slug` (oyunun adresi, örn. `uzay-kosusu`), `title`, `author` (takma adın; gerçek adını yazmak zorunda değilsin), `category`, `orientation`.
+1. Sitede (https://oyunido.com) giriş yap ve **Oyun Atölyem** sayfasını (`/ogrenci`) aç. Yeni bir oyun başlat, fikrini yaz, bu şablonu seç ve **başlangıç paketini** indir. Paket bu şablonun kendisi: `game.json` senin oyunun için kısmen doldurulmuş, içinde bir de `OGRENCI.md` notu var. GitHub hesabı gerekmez.
+2. Paketi bir klasöre aç ve o klasörde çalış. Öğrenci değilsen bu sayfada **Code → Download ZIP** ile şablonu indir; bitince ZIP'i site sahibine gönder.
+3. `game.json` dosyasını tamamla: `slug` (oyunun adresi) paketle hazır gelir, onu değiştirme. Sonra `title`, `author` (takma adın; gerçek adını yazmak zorunda değilsin), `category`, `orientation`.
    İstersen oyunun kimler için olduğunu da yaz; oyun sayfasında görünür: `age` (önerilen en küçük yaş: 3, 7, 12, 16 veya 18), `audience` (kimler için), `benefits` (oynayana ne kazandırır) ve `skills` (en fazla 4 beceri: `focus`, `reflexes`, `timing`, `rhythm`, `coordination`, `spatial`, `memory`, `planning`, `strategy`, `logic`, `patience`; ne anlama geldikleri sitedeki "Oyunlar neye iyi gelir?" sayfasında). Kategoriler: `arcade`, `puzzle`, `action`, `adventure`, `strategy`, `sports`, `racing`, `board`, `educational`, `other`.
 4. Oyununu `game/` klasöründe yaz. `game/main.js` bir örnek oyun (Mücevher Avı); onu değiştirip kendi oyununu yazabilirsin. Modelleri (.glb), dokuları ve sesleri `game/assets/` klasörüne koy. `game/index.html` mutlaka olmalı.
 
@@ -59,21 +58,21 @@ Kurallar, katalog ve örnek kod MEASURING.md'de.
 - Uygunsuz içerik yok; site herkese açık.
 
 ## Teslim
-Oyun bitince repoyu asistanına transfer et (**Settings → Danger Zone → Transfer**). Repo `oyun-team` organizasyonuna taşındıktan sonra, `main`'e her push oyunu otomatik yayınlar. İlk yayın asistan onayladıktan sonra görünür.
+1. `node scripts/check.mjs` çalıştır; "hazır / ready" demeli.
+2. Oyun klasörünün tamamını ZIP yap (`game.json` dahil, `node_modules/` hariç).
+3. **Oyun Atölyem**'de (`/ogrenci`) oyununun sayfasından ZIP'i yükle. Sayfa sonucu hemen gösterir: yayında, onay bekliyor ya da neyin düzeltilmesi gerektiği.
 
-Yayın sonucunu GitHub'da son commit'in yanındaki işarette görürsün: ✓ ya da ✗ (**oyun-team / yayın**; üzerine gelince mesajı okunur). GitHub Actions kullanılmaz; site her push'u kendisi alır.
-
-Transfer yapamıyorsan, oyun bir fork ise, dal adı `main` değilse ya da push'tan sonra işaret çıkmıyorsa: [AGENTS.md](AGENTS.md) dosyasının 2. bölümü her durumu adım adım anlatır. Bir yapay zekâ kod asistanı kullanıyorsan ona "AGENTS.md'ye göre oyunu oyun-team'e taşı" demen yeterli.
+İlk sürümü site sahibi kontrol edip onaylar. Onaydan sonra yüklediğin her yeni sürüm kendiliğinden yayına girer. Repoyu kimseye vermen ya da GitHub'a taşıman gerekmez. Yapay zekâ asistanı kullanıyorsan ona "AGENTS.md 2. bölüme göre oyunu teslime hazırla" demen yeterli.
 
 ---
 
 # Game template: Three.js (3D)
 
-Games made from this template are published on the Oyun Team site. They must work on phones and computers.
+Games made from this template are published on the Oyunido site. They must work on phones and computers.
 
 [Three.js](https://threejs.org) draws 3D in the browser. The browser's version of OpenGL is called **WebGL**, and Three.js runs on top of it. Three.js 0.186.1 is included in `game/lib/`, so nothing needs downloading. Docs: https://threejs.org/docs, examples: https://threejs.org/examples. For phones keep lights, objects and texture sizes (max 1024×1024) low.
 
-**Getting started:** click **Use this template**, create a **private** repo on your account named `firstname_lastname-game_name` (a strict rule, so we can see who made what: for example `berfin_toprak-gece_lambasi`; lowercase, Turkish letters made plain, `_` between words, one `-` between your name and the game; details in section 2.9 of [AGENTS.md](AGENTS.md)), and add your TA as a collaborator. Fill in `game.json` (`slug`, `title`, `author` as a nickname, `category`, `orientation`); optionally also `age` (3, 7, 12, 16 or 18), `audience` and `benefits` (who it suits and what it helps with, in `tr`/`en`) and up to 4 `skills`, which show on the game page, and write your game in `game/` (`game/main.js` is an example game, Gem Hunt, that you can replace; put models (.glb), textures and sounds in `game/assets/`; `game/index.html` is required).
+**Getting started:** sign in on the Oyunido site (https://oyunido.com), open **Oyun Atölyem** (`/ogrenci`), start a game with this template and download its **starter package** (this template with `game.json` partly filled in, plus an `OGRENCI.md` note; no GitHub account needed). Not a student? Use **Code → Download ZIP** here and send the finished ZIP to the site owner. Finish `game.json` (keep the `slug` it came with; `title`, `author` as a nickname, `category`, `orientation`); optionally also `age` (3, 7, 12, 16 or 18), `audience` and `benefits` (who it suits and what it helps with, in `tr`/`en`) and up to 4 `skills`, which show on the game page, and write your game in `game/` (`game/main.js` is an example game, Gem Hunt, that you can replace; put models (.glb), textures and sounds in `game/assets/`; `game/index.html` is required).
 
 **Testing:** run `npx serve game` (or VS Code Live Server). Opened directly, the game runs in **preview mode**, with scores kept only in your browser. Add `?lang=en` or `?player=Ali` to the address to test those cases. Run `node scripts/check.mjs` before handing in.
 
@@ -83,4 +82,4 @@ Games made from this template are published on the Oyun Team site. They must wor
 
 **Rules:** everything inside `game/`, no external files, 60 MB max, playable with touch, nothing inappropriate.
 
-**Handing in:** transfer the repo to your TA. Once it is in `oyun-team`, every push to `main` publishes automatically; the first release appears after the TA approves it. The result shows as a ✓ or ✗ (**oyun-team / yayın**) next to the latest commit on GitHub; no GitHub Actions run, the site picks up each push itself. If you can't transfer, the repo is a fork, the branch isn't `main`, or no mark appears after a push, section 2 of [AGENTS.md](AGENTS.md) covers every case step by step; an AI coding assistant can follow it for you ("move this game into oyun-team following AGENTS.md").
+**Handing in:** run `node scripts/check.mjs`, zip the whole game folder (with `game.json`, without `node_modules/`) and upload it on your game's page in **Oyun Atölyem** (`/ogrenci`). The page shows the result at once: live, waiting for approval, or what to fix. The first version appears after the site owner approves it; after that, each new upload goes live by itself. No GitHub repo is moved or shared. Section 2 of [AGENTS.md](AGENTS.md) has the details; an AI coding assistant can follow it for you ("prepare this game for hand-in following AGENTS.md").

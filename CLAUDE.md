@@ -1,3 +1,3 @@
 @AGENTS.md
 
-All instructions for AI agents are in AGENTS.md, including how to move a finished game into the oyun-team organization (section 2) and the strict repo naming rule (section 2.9: `<maker>-<game>`, for example `berfin_toprak-gece_lambasi`).
+All instructions for AI agents are in AGENTS.md, including how to hand in a finished game (section 2): makers upload a ZIP on the site; nothing is moved into a GitHub organization.
